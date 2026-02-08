@@ -1,0 +1,260 @@
+:root {
+  --bg: #0d0f14;
+  --card: rgba(255, 255, 255, 0.84);
+  --ink: #111319;
+  --muted: #4c5466;
+  --accent: #ff6a3d;
+  --accent-2: #ffd166;
+  --ring: rgba(255, 106, 61, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  background: radial-gradient(circle at 20% 10%, #20304f, transparent 30%),
+    radial-gradient(circle at 80% 80%, #5e1f38, transparent 40%), var(--bg);
+  color: #f4f6fb;
+  overflow-x: hidden;
+}
+
+.bg-orb {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(46px);
+  opacity: 0.35;
+  z-index: -1;
+  animation: drift 10s ease-in-out infinite alternate;
+}
+
+.orb-a {
+  width: 280px;
+  height: 280px;
+  background: #ff8f6b;
+  top: 2rem;
+  left: 2rem;
+}
+
+.orb-b {
+  width: 320px;
+  height: 320px;
+  background: #57e9d5;
+  right: 2rem;
+  bottom: 3rem;
+  animation-delay: 1.5s;
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(0px) translateX(0px);
+  }
+  to {
+    transform: translateY(-18px) translateX(12px);
+  }
+}
+
+.shell {
+  width: min(980px, 92vw);
+  margin: 2.2rem auto 3rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.topbar h1 {
+  margin: 0.25rem 0;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.03em;
+}
+
+.badge {
+  display: inline-block;
+  margin: 0;
+  color: #132232;
+  background: linear-gradient(120deg, #c6ffdd, #fbd786);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
+.subhead {
+  margin: 0.25rem 0 0;
+  color: #d7deef;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 1rem;
+  box-shadow: 0 14px 45px rgba(2, 4, 10, 0.28);
+  color: var(--ink);
+}
+
+.controls {
+  display: grid;
+  gap: 0.75rem;
+}
+
+label {
+  font-size: 0.92rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+textarea,
+select {
+  width: 100%;
+  border: 1px solid #cfd4e4;
+  border-radius: 12px;
+  background: #fff;
+  padding: 0.7rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.97rem;
+  color: var(--ink);
+}
+
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+.row {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.actions {
+  display: flex;
+  gap: 0.65rem;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 0.72rem 1rem;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(130deg, var(--accent), var(--accent-2));
+  color: #221507;
+}
+
+button.ghost {
+  background: #fff;
+  border: 1px solid #ccd3e5;
+  color: #1d2433;
+}
+
+.preview-mount {
+  border-radius: 16px;
+  border: 1px dashed #c4cbe1;
+  background: #f7f8fd;
+  min-height: 360px;
+  padding: 1rem;
+}
+
+.hint {
+  margin: 0;
+  color: #6f7891;
+}
+
+.lp {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: #fff;
+}
+
+.lp-hero {
+  padding: 1.35rem;
+}
+
+.lp-kicker {
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.lp-title {
+  margin: 0;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(1.35rem, 2.8vw, 2.25rem);
+  line-height: 1.08;
+}
+
+.lp-blurb {
+  margin: 0.7rem 0 0;
+  color: #2f3546;
+  max-width: 62ch;
+}
+
+.lp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding: 1rem;
+}
+
+.lp-item {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 0.75rem;
+}
+
+.lp-item h4 {
+  margin: 0 0 0.3rem;
+  font-size: 0.95rem;
+}
+
+.lp-item p {
+  margin: 0;
+  color: #4f566b;
+  font-size: 0.9rem;
+}
+
+.lp-proof {
+  padding: 1rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: #40475d;
+}
+
+.theme-neo-sunset .lp-hero {
+  background: linear-gradient(135deg, #ff8f6b, #ffd166);
+  color: #32170f;
+}
+
+.theme-mint-grid .lp-hero {
+  background: linear-gradient(135deg, #8bf3e3, #d5ffe4);
+  color: #17322f;
+}
+
+.theme-amber-paper .lp-hero {
+  background: linear-gradient(135deg, #ffe2a3, #fff4d4);
+  color: #3a2b11;
+}
+
+@media (max-width: 840px) {
+  .lp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

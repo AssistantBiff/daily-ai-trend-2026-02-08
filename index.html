@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VibeLaunch: Prompt-to-Landing Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Bricolage+Grotesque:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="shell">
+      <header class="topbar">
+        <p class="badge">Daily AI Trend Demo</p>
+        <h1>VibeLaunch</h1>
+        <p class="subhead">Generate a launch-ready landing page from one prompt.</p>
+      </header>
+
+      <section class="controls card">
+        <label for="idea">Product idea</label>
+        <textarea
+          id="idea"
+          rows="3"
+          placeholder="Example: AI coach for students that turns lecture notes into 5-minute audio revisions"
+        ></textarea>
+
+        <div class="row">
+          <div>
+            <label for="theme">Theme</label>
+            <select id="theme">
+              <option value="neo-sunset">Neo Sunset</option>
+              <option value="mint-grid">Mint Grid</option>
+              <option value="amber-paper">Amber Paper</option>
+            </select>
+          </div>
+          <div>
+            <label for="tone">Copy tone</label>
+            <select id="tone">
+              <option value="bold">Bold</option>
+              <option value="playful">Playful</option>
+              <option value="professional">Professional</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="generateBtn">Generate Page</button>
+          <button id="exportBtn" class="ghost">Export HTML</button>
+        </div>
+      </section>
+
+      <section class="preview card">
+        <div id="previewMount" class="preview-mount">
+          <p class="hint">Generated page will appear here.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
